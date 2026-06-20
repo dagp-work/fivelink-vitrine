@@ -706,14 +706,67 @@ function ProfilPage(){
   );
 }
 
+function HomePage({onStart}){
+  return(
+    <div style={{minHeight:"100vh",position:"relative",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",padding:"40px 28px",overflow:"hidden"}}>
+      {/* Glow background */}
+      <div style={{position:"absolute",top:"15%",left:"50%",transform:"translateX(-50%)",width:340,height:340,background:`radial-gradient(circle,${C.green}22 0%,transparent 70%)`,pointerEvents:"none"}}/>
+      <div style={{position:"absolute",bottom:"10%",right:"10%",width:200,height:200,background:`radial-gradient(circle,${C.blue}18 0%,transparent 70%)`,pointerEvents:"none"}}/>
+
+      {/* Logo */}
+      <div style={{position:"relative",zIndex:1,textAlign:"center",marginBottom:8}}>
+        <div style={{fontSize:48,fontWeight:900,color:C.text,textTransform:"uppercase",letterSpacing:1,lineHeight:1,textShadow:`0 0 40px ${C.green}33`}}>
+          Five<span style={{color:C.green,textShadow:`0 0 30px ${C.green}aa`}}>Link</span>
+        </div>
+      </div>
+
+      {/* Tagline */}
+      <div style={{position:"relative",zIndex:1,textAlign:"center",marginBottom:36}}>
+        <div style={{fontSize:16,color:"#ccc",fontWeight:600,letterSpacing:0.3}}>Trouve ton match.</div>
+        <div style={{fontSize:16,color:"#ccc",fontWeight:600,letterSpacing:0.3}}>Joue. Progresse.</div>
+      </div>
+
+      {/* Floating phone mockup */}
+      <div style={{position:"relative",zIndex:1,marginBottom:40,width:180,height:300,borderRadius:24,background:"#0e0e0e",border:`1px solid ${C.border}`,boxShadow:`0 20px 60px #000a, 0 0 40px ${C.green}1a`,overflow:"hidden",padding:14,display:"flex",flexDirection:"column",gap:10}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{fontSize:9,fontWeight:900,color:"#fff"}}>Five<span style={{color:C.green}}>Link</span></div>
+          <div style={{width:16,height:16,borderRadius:"50%",background:`linear-gradient(135deg,${C.green},${C.blue})`}}/>
+        </div>
+        <div style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:8,padding:8}}>
+          <div style={{fontSize:7,color:"#999",marginBottom:5}}>📍 Five Arena Paris 11e</div>
+          <div style={{display:"inline-flex",alignItems:"center",gap:4,background:`${C.green}18`,border:`1px solid ${C.green}55`,borderRadius:6,padding:"2px 6px"}}>
+            <div style={{width:4,height:4,borderRadius:"50%",background:C.green}}/>
+            <span style={{fontSize:10,fontWeight:900,color:C.green}}>1342</span>
+          </div>
+        </div>
+        <div style={{display:"flex",gap:4}}>
+          <div style={{flex:1,height:36,borderRadius:6,background:`${C.green}12`,border:`1px solid ${C.green}33`}}/>
+          <div style={{flex:1,height:36,borderRadius:6,background:`${C.blue}12`,border:`1px solid ${C.blue}33`}}/>
+        </div>
+        <div style={{flex:1,background:C.card,border:`1px solid ${C.border}`,borderRadius:8,padding:8,display:"flex",flexDirection:"column",gap:5}}>
+          {[1,2,3].map(i=>(
+            <div key={i} style={{height:6,borderRadius:3,background:"#222",width:`${90-i*12}%`}}/>
+          ))}
+        </div>
+      </div>
+
+      {/* CTA */}
+      <button onClick={onStart} style={{position:"relative",zIndex:1,width:"100%",maxWidth:280,padding:16,borderRadius:12,border:"none",background:`linear-gradient(135deg,${C.green},${C.green}99)`,color:"#0a0a0a",fontSize:15,fontWeight:900,textTransform:"uppercase",letterSpacing:2,cursor:"pointer",fontFamily:"inherit",boxShadow:`0 8px 32px ${C.green}44`}}>
+        Commencer →
+      </button>
+    </div>
+  );
+}
+
 export default function FiveLinkVitrine(){
-  const [page,setPage]=useState("matches");
+  const [page,setPage]=useState("home");
   return(
     <div style={{background:C.bg,minHeight:"100vh",maxWidth:430,margin:"0 auto",fontFamily:"'Barlow Condensed','Arial Narrow',sans-serif",color:C.text,overflowX:"hidden",position:"relative"}}>
       <Noise/>
+      {page==="home"&&<HomePage onStart={()=>setPage("matches")}/>}
       {page==="matches"&&<MatchesPage/>}
       {page==="profil"&&<ProfilPage/>}
-      <Nav active={page} go={setPage}/>
+      {page!=="home"&&<Nav active={page} go={setPage}/>}
     </div>
   );
 }
