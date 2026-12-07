@@ -11,6 +11,7 @@ Ce projet est géré depuis `dagp-work/autoflowgp-hq`, la bibliothèque de skill
 | Skill | Origine | Quand |
 |---|---|---|
 | `design-taste-frontend` (Taste Skill) | hub | Construire, refaire, styliser ou relire une page du site. Demande Node 22+ et Chrome/Chromium pour ses contrôles en navigateur. |
+| `choix-ui` | hub | Avant d'ajouter une bibliothèque de composants, une animation ou un effet. |
 
 Ne jamais inventer témoignages, clients, chiffres de résultat ni identifiants : demander.
 Ne jamais demander, utiliser ni écrire dans le dépôt un mot de passe ou une clé secrète.

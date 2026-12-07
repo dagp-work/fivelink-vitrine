@@ -2,3 +2,4 @@
 # Installer / mettre à jour : node <autoflowgp-hq>/outils/skills.mjs installer <ce-projet>
 # Fivelink est une marque à part : pas de charte AutoFlowGP ici.
 design/design-taste-frontend
+design/choix-ui
